@@ -16,5 +16,9 @@ Finally, the results (and the planned task) is kept in an *SQL* database file (`
 
 # How to run it and how it goes?
 
-Under development.
+First prepare the system -- the sample and tip model all together. But the tip and sample part has to be separated by the order: tip can be the first and sample the second, or the other way round, we have example scripts for both. Beware the **vertical axis** is the *y* axis. So you need to translate your coordinates accordingly (For right angle boxes the transition is as follows: *x* -> *x*, *y* -> *z*, *z* -> -*y* + *new-cell-y* ).
+
+Also prepare two files with indices of fixed atoms for the tip parts.
+
+Under development!!!
 
