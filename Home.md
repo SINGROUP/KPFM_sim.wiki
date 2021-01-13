@@ -2,7 +2,7 @@
 
 The **KPFM_sim** is an *python*,*cython* and *shell* package managing DFT level simulation of [nc-AFM](https://en.wikipedia.org/wiki/Non-contact_atomic_force_microscopy) or [KPFM](https://en.wikipedia.org/wiki/Kelvin_probe_force_microscope) measurements.
 
-![](IMG/Intro_image.png)
+![](Img/Intro_image.png)
 
 It contains shell scripts for running important task on the super-computer environments or for the post processing. 
 
