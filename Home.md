@@ -60,19 +60,36 @@ script and adjust the scanning point and path (stariting, ending point and step)
 
 The only way, how to make run the descending tip, you need to copy the original (global results) *database* file twice: in the `<task_db_file>` will be stored the path you want to calculate, whether in the `<result_db_file>` will be then stored the output of your calculations.
 
-To run the calculation run the [run_task.py] file (ideally in new directory) through *slurm*. This will consecutively run CP2K calculations and store the results of each of them in the `<result_db_file>` and the wave-function file.
+If you want to do a different scanning point, than the original geometry (which is normally set to: `0.0 0.0`) just adjust `x` and `y` accordingly, the translation !!! **of the tip** !!! is done automatically.
+ 
+**k-points**: If you are using k-points, please go [here!](https://github.com/SINGROUP/KPFM_sim/wiki#k-points)
 
-**k-points**: If you are using k-points, please go [here!]()
+## Running single task:
+
+
+To run the calculation run the [run_task.py] file (ideally in new directory) through *slurm*. This will consecutively run CP2K calculations and store the results of each of them in the `<result_db_file>` and the wave-function file. It will take some time.
+
+**k-points**: If you are using k-points, please go [here!](https://github.com/SINGROUP/KPFM_sim/wiki#k-points)
 
 !!! TO DO: error handler not working yet !!!
 
 ## Planning multiple calculations at the same time
 
-##K-points:
+To be updated
+
+## K-points:
 
 If your calculations are done with the k-points, than the wave-function file (which is kept for later recalculations) has different extension. To work with them, use `--kpts` while running all the following scripts:
 ```
+python plan_descend_tip_task.py (optionally -k or --kpts if k-points are necessary) <task_db_file> <result_db_file> <global_res_db_file>
 
+python run_task.py (optionally -k or --kpts if k-points are necessary) <task_db_file> <project_path> <slurm_id> [type_constraint] [status_constraint]
+
+python combine_workers_to_global.py (optionally -k or --kpts if k-points are necessary) <worker1_res_db_file> <worker1_path> <worker2_res_db_file> <worker2_path> <to: global_results_db_file> <global_results_wfn_path>
+
+python copy_scan_points_and_wfn_files.py (optionally -k or --kpts if k-points are necessary) from_db_file <worker_path> to_db_file <results_wfn_path>
+
+python calc_atomic_forces.py (optionally -k or --kpts if k-points are necessary) <project_path> <result_db_file> <global_res_db_file>
 ```
 
 Under development!!!
