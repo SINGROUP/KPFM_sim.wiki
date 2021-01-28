@@ -16,19 +16,9 @@ Finally, the results (and the planned task) is kept in an *SQL* database file (`
 
 # How to run it and how it goes?
 
-First prepare the system -- the sample and tip model all together. But the tip and sample part has to be separated by the order: tip can be the first and sample the second, or the other way round, we have example scripts for both. Beware the **vertical axis** is the *y* axis. So you need to translate your coordinates accordingly (For right angle boxes the transition is as follows: *x* -> *x*, *y* -> *z*, *z* -> -*y* + *new-cell-y* ). The system in [/example](https://github.com/SINGROUP/KPFM_sim/tree/master/example) is shown here:
+## Full AFM run examples:
 
-![](Img/geometries_example.png)
-
-Also prepare two files with indices of fixed atoms for the tip parts. (you can either follow the *python* logic or a human logic, just check and change the pre-optimizing script accordingly).
-
-After this settings adjust the pre-optimizing script with the scanning point and the layers: Both tip and sample will be during the run divided by top - middle - bottom. Top and bottom are fixed for tip and sample, respectively. Tip - bottom is one atom tip-apex. You can check if everything is set properly before running the actuall script by setting: `just_check = True` in the **preopt_...** scripts. (see either example or [control_script_templates](https://github.com/SINGROUP/KPFM_sim/tree/master/control_script_templates) ).
-
-If everything runs properly, the script should create a *database* file with energy, properly devided atom-types.
-
-## Example:
-
-In every example you have to adjust the *slurm* variables (queue type and so on.) and the *PYTHONPATH* in the script **....slrm** scripts , so it would match with your settings.
+In every example you have to adjust the *slurm* variables (queue type and so on.) and the *PYTHONPATH* in the (slurm) **....slrm** and (shell) **....sh** scripts , so it would match with your settings.
 
 Example with and without the k-points  applied in the calculations. To run the full example please run consecutively these comands; if there is a free line wait, until previous run is done without mistakes.
 
@@ -43,6 +33,45 @@ combine_results.sh # get the results from 3 directories and 3 db files into the 
 sbatch run_afm_forces.slrm # will rerun CP2K once more, and get the atomic forces from this run.
 
 get_results.sh # will create Energy and Force (dE/ds and atomic forces) vs. distance data and plots.
+
+```
+
+## System preparation:
+
+First prepare the system -- the sample and tip model all together. But the tip and sample part has to be separated by the order: tip can be the first and sample the second, or the other way round, we have example scripts for both. Beware the **vertical axis** is the *y* axis. So you need to translate your coordinates accordingly (For right angle boxes the transition is as follows: *x* -> *x*, *y* -> *z*, *z* -> -*y* + *new-cell-y* ). The system in [/example](https://github.com/SINGROUP/KPFM_sim/tree/master/example) is shown here:
+
+![](Img/geometries_example.png)
+
+Also prepare two files with indices of fixed atoms for the tip and sample parts. (you can either follow the *python* logic or a human logic, just check and change the pre-optimizing script accordingly).
+
+After this settings adjust the pre-optimizing script. First choose what is first in your atoms order: Tip or Sample and use the right pre-opt. script.
+Then set the scanning point, and the amount of tip/sample atoms and also the layers:
+Both tip and sample will be during the run divided by top - middle - bottom. Top and bottom are fixed for tip and sample, respectively. Tip - bottom is one atom tip-apex.
+Lastly, do not forget about the *python*/human logic in the numbering of the fixed atoms.
+
+You can check if everything is set properly before running the actual script by setting: `just_check = True` in the **preopt_...** scripts. (see either example or [control_script_templates](https://github.com/SINGROUP/KPFM_sim/tree/master/control_script_templates) ).
+
+If everything runs properly, the script should create a *database* file with energy, properly divided atom-types.
+
+## Planning 
+
+After the system is pre-optimised. Look at the [plan_descend_tip_task.py](https://github.com/SINGROUP/KPFM_sim/blob/master/control_script_templates/plan_descend_tip_task.py)
+script and adjust the scanning point and path (stariting, ending point and step) according to what you want. !!! Beware that the original height was set in the pre-optimisation !!!.
+
+The only way, how to make run the descending tip, you need to copy the original (global results) *database* file twice: in the `<task_db_file>` will be stored the path you want to calculate, whether in the `<result_db_file>` will be then stored the output of your calculations.
+
+To run the calculation run the [run_task.py] file (ideally in new directory) through *slurm*. This will consecutively run CP2K calculations and store the results of each of them in the `<result_db_file>` and the wave-function file.
+
+**k-points**: If you are using k-points, please go [here!]()
+
+!!! TO DO: error handler not working yet !!!
+
+## Planning multiple calculations at the same time
+
+##K-points:
+
+If your calculations are done with the k-points, than the wave-function file (which is kept for later recalculations) has different extension. To work with them, use `--kpts` while running all the following scripts:
+```
 
 ```
 
