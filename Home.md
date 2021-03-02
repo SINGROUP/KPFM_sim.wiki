@@ -23,7 +23,7 @@ Finally, the results (and the planned task) is kept in an *SQL* database file (`
 - [ASE](https://wiki.fysik.dtu.dk/ase/index.html) needed. (`python3 setup.py install --user`)
 - [CP2K](https://www.cp2k.org): CP2K 7.1 working getting .xml file `cp2k.psmp --xml`
 - [cython](https://github.com/cython/cython): `python3 setup.py install --user`
-- [pycp2k](https://github.com/SINGROUP/pycp2k): Install through `python3 setup_manual.py install --user` ; As for the mpi executable -- use only `srun` ; For mahti: in `setup.py/install_requires` adding: 'scipy==1.5.3' ; and changing numpy to 'numpy==1.17.5' 
+- [pycp2k](https://github.com/SINGROUP/pycp2k): Install through `python3 setup_manual.py install --user` ; Use the 'xml' file for the setup. ; As for the mpi executable -- use only `srun` ; For mahti: in `setup.py/install_requires` adding: 'scipy==1.5.3' ; and changing numpy to 'numpy==1.17.5' 
 
 ### Git clone following packages:
 
