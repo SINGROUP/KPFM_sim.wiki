@@ -14,6 +14,42 @@ The electric field (TO BE UPDATED !!!) for the KPFM simulations - is handled by 
 
 Finally, the results (and the planned task) is kept in an *SQL* database file (`xxx.db`), which is handled through an [sqlite3](https://docs.python.org/3/library/sqlite3.html).
 
+# Installation:
+
+## To prepare all the codes:
+
+### External packages and more difficult installations
+
+- [ASE](https://wiki.fysik.dtu.dk/ase/index.html) needed. (`python3 setup.py install --user`)
+- [CP2K](https://www.cp2k.org): CP2K 7.1 working getting .xml file `cp2k.psmp --xml`
+- [cython](https://github.com/cython/cython): `python3 setup.py install --user`
+- [pycp2k](https://github.com/SINGROUP/pycp2k): Install through `python3 setup_manual.py install --user` ; As for the mpi executable -- use only `srun` ; For mahti: in `setup.py/install_requires` adding: 'scipy==1.5.3' ; and changing numpy to 'numpy==1.17.5' 
+
+### Git clone following packages:
+
+- [KPFM_sim](https://github.com/SINGROUP/KPFM_sim) -- __this package__
+- [DFT_gridIO](https://github.com/SINGROUP/DFT_gridIO)
+- [CP2k_mtools](https://github.com/SINGROUP/CP2k_mtools)
+- [KPFM_FEM](https://github.com/SINGROUP/KPFM_FEM)
+
+## Cythonize following packages:
+
+### In DFT_gridIO :
+
+```
+python3 setup_cube_import.py build_ext ——inplace 
+python3 setup_cube_file_writer.py build_ext ——inplace
+python3 setup_locpot_import.py build_ext ——inplace 
+```
+
+### In KPFM_sim :
+
+```
+python3 setup_axisym_to_3d_interpolation.py build_ext ——inplace 
+python3 setup_grid_extparam_interpolation.py build_ext ——inplace 
+
+```
+
 # How to run it and how it goes?
 
 ## Full AFM run examples:
