@@ -66,7 +66,7 @@ sbatch run_afm_worker_2.slrm # calculate all the other points of tip descending 
 sbatch run_afm_worker_y-Cl.slrm # calculate full path of tip descending above Cl (tip is translated).
 
 combine_results.sh # get the results from 3 directories and 3 db files into the global_results directory.
-sbatch run_afm_forces.slrm # will rerun CP2K once more, and get the atomic forces from this run.
+sbatch run_afm_forces.slrm # will rerun CP2K once more, and get the atomic forces from this run. Necessary if you want really high precise atomic forces -- otherwise forces are calculated only on not-fixed atoms (dE forces are normally fine, if the grid is fine enough !! )#
 
 get_results.sh # will create Energy and Force (dE/ds and atomic forces) vs. distance data and plots.
 
@@ -94,7 +94,7 @@ If everything runs properly, the script should create a *database* file with ene
 After the system is pre-optimised. Look at the [plan_descend_tip_task.py](https://github.com/SINGROUP/KPFM_sim/blob/master/control_script_templates/plan_descend_tip_task.py)
 script and adjust the scanning point and path (stariting, ending point and step) according to what you want. !!! Beware that the original height was set in the pre-optimisation !!!.
 
-The only way, how to make run the descending tip, you need to copy the original (global results) *database* file twice: in the `<task_db_file>` will be stored the path you want to calculate, whether in the `<result_db_file>` will be then stored the output of your calculations.
+The only way, how to make run the descending tip. For the calculations you need to have only the global *database* `<global_results_db_file>`. The planning script will create another 2 database files: `<task_db_file>` and `<result_db_file>`. The first one will have inside only scan-points (from the global database), while the later one will have inside also the necessary geometries.
 
 If you want to do a different scanning point, than the original geometry (which is normally set to: `0.0 0.0`) just adjust `x` and `y` accordingly, the translation !!! **of the tip** !!! is done automatically.
  
@@ -102,8 +102,11 @@ If you want to do a different scanning point, than the original geometry (which 
 
 ## Running single task:
 
+To run the calculation run the [run_task.py](https://github.com/SINGROUP/KPFM_sim/blob/master/scripts/run_task_w_forces.py) file (ideally in new directory) through *slurm*. This will consecutively run CP2K calculations and store the results of each of them in the `<result_db_file>` and the wave-function file. It will take some time.
 
-To run the calculation run the [run_task.py] file (ideally in new directory) through *slurm*. This will consecutively run CP2K calculations and store the results of each of them in the `<result_db_file>` and the wave-function file. It will take some time.
+If the run is interrupted (the handler is currently not working); the resubmitting of the same script is working completely fine - it finds what is already calculated in the `<result_db_file>` and skip those.
+
+Beware, if the run was interrupted in between storing the wave-function file in the *dft* stage you need to rm `*.wfn` or `*.kp`, you will experience an error and need to remove those files in the `worker_***` directory.
 
 **k-points**: If you are using k-points, please go [here!](https://github.com/SINGROUP/KPFM_sim/wiki#k-points)
 
@@ -117,9 +120,9 @@ To be updated
 
 If your calculations are done with the k-points, than the wave-function file (which is kept for later recalculations) has different extension. To work with them, use `--kpts` while running all the following scripts:
 ```
-python plan_descend_tip_task.py (optionally -k or --kpts if k-points are necessary) <task_db_file> <result_db_file> <global_res_db_file>
+python plan_descend_tip_task.py (options here has no effect on the actual run) -f <task_db_file> <result_db_file> <global_res_db_file>
 
-python run_task.py (optionally -k or --kpts if k-points are necessary) <task_db_file> <project_path> <slurm_id> [type_constraint] [status_constraint]
+python run_task.py (optionally -k or --kpts if k-points are necessary; --no_forces if you do not want to calculate the BAD forces; --no_wfn if you don't want to store the wave-function file) -f <task_db_file> <project_path> -s <slurm_id> -t [type_constraint] -c [status_constraint] # the file is now called run_task_w_forces.py
 
 python combine_workers_to_global.py (optionally -k or --kpts if k-points are necessary) <worker1_res_db_file> <worker1_path> <worker2_res_db_file> <worker2_path> <to: global_results_db_file> <global_results_wfn_path>
 
