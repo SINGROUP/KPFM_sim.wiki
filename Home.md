@@ -10,6 +10,8 @@ It contains shell scripts for running important task on the super-computer envir
 
 This work is part and one of the main outcome of the _QMKPFM_ project funded by European Union and European Research Committee under project number: [845060](https://cordis.europa.eu/project/id/845060). 
 
+[flag_yellow_.pdf](Img/flag_yellow_.pdf)
+
 ## Code overview:
 
 The DFT part is operated by an open-source [CP2K code](https://www.cp2k.org) which is LCAO & PW hybrid with a high amount of options. (!!! Safety warning -- CP2K is an bio-hazard tool -- NEVER, EVER expect proper manual from it, or safe settings for stable, converging calculations. Those do not exist. It has 1000s of options for different types of calculations, but they develop very rapidly and what was working couple of versions ago becomes obsolete quickly. Also the manual is super outdated. Prepare for blood and tears, while working with it. !!! ). However in order to communicate with CP2K via python, the scripts are using a [pycp2k package](https://github.com/SINGROUP/pycp2k) and [CP2k_mtools](https://github.com/SINGROUP/CP2k_mtools) for parsing the output or managing multiple run's. 
