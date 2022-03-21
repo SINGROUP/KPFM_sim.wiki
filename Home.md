@@ -10,7 +10,7 @@ It contains shell scripts for running important task on the super-computer envir
 
 This work is part and one of the main outcome of the _QMKPFM_ project funded by European Union and European Research Committee under project number: [845060](https://cordis.europa.eu/project/id/845060). 
 
-[flag_yellow_.pdf](Img/flag_yellow_.pdf)
+![](Img/flag_yellow_.pdf)
 
 ## Code overview:
 
