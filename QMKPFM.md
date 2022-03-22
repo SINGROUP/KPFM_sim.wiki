@@ -50,6 +50,14 @@ The results of this project were disseminated and communicated on these conferen
 
 * 03/2022 **Physics Days**, on-line (Finland) – conference on general physics in Finland – TALK
 
+# Outcomes of the project
+
+## Software:
+
+The main outcome of this project is the [**KPFM_sim**](https://github.com/SINGROUP/KPFM_sim/wiki) software, that allows to connect the atomic and electronic structure computing DFT code [CP2K](https://www.cp2k.org) with a database with planing tasks and stored results. The calculations are mainly focusing on computations of geometries and total energies once a model of tip is approaching (_z_) a model of sample above different _x_ and _y_ points of the sample. Later it can approximate the electronic field around the tip and sample, once the voltage are applied between those and then it can calculate the total energy of the _x_,_y_,_z_ point depending on the applied voltage _V_.
+
+## Publications in peer-reviewed journals:
+
 # Computational Acknowledgements:
 
 The project (funded by EU) would not be possible without possibility to access to High Performance Computing facilities through:
