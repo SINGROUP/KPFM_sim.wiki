@@ -34,7 +34,7 @@ The results of this project were disseminated and communicated on these conferen
 
 * 08/2019 **Nc-AFM 22**, Regensburg, Germany – conference on high resolution non-contact atomic force microscopy concerning topics of surface science, physics and on-surface chemistry – POSTER
 
-* 06/2020 **FHI-aims meeting**, on-line (Germany & USA) – meeting of developers and users of the FHI-aims code for DFT and quantum chemical computations connecting people from material science, computational physics and chemistry – POSTER
+* 06/2020 **FHI-aims meeting**, on-line (Germany & USA) – meeting of developers and users of the FHI-aims code for DFT and quantum chemical computations connecting people from material science, computational physics and chemistry – [video POSTER](https://youtu.be/hbAlABSMaRg)
 
 * 10/2020 **Nanoscience Days**, on-line (Finland) – conference on nanoscience concerning topics from biology, medicine and physics – POSTER
 
