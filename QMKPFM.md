@@ -10,7 +10,7 @@ The project was (most) active in between _1/2020_ -- _3/2022_ .
 
 ## Video Abstract:
 
-![](https://youtu.be/lSe8-NoOTmo)
+[![Youtube Video showing KPFM on different scales](Img/Intro_image.png)](https://youtu.be/lSe8-NoOTmo)
 
 ## Project Abstract:
 
