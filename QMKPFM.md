@@ -50,6 +50,17 @@ The results of this project were disseminated and communicated on these conferen
 
 * 03/2022 **Physics Days**, on-line (Finland) – conference on general physics in Finland – TALK
 
+# Computational Acknowledgements:
+
+The project (funded by EU) would not be possible without possibility to access to High Performance Computing facilities through:
+
+**Triton Aalto Cluster:**
+
+![](Img/Triton_logo.png)
+
+**CSC supercomputers** through projects no. _2003835_ and _ay6310_ .
+
+![](Img/CSC_logo.png)
 
 # Contact:
 
