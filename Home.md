@@ -8,7 +8,7 @@ It contains shell scripts for running important task on the super-computer envir
 
 ## Project Description:
 
-This work is part and one of the main outcome of the _QMKPFM_ project funded by European Union and European Research Committee under project number: [845060](https://cordis.europa.eu/project/id/845060). By clicking [here](https://github.com/SINGROUP/KPFM_sim/wiki/QMKPFM) or at the flag you will be redirected to a page describing the _QMKPFM_ project.
+This work is part and one of the main outcome of the _QMKPFM_ project funded by European Union through European Research Committee program Horizon 2020 under project number: [845060](https://cordis.europa.eu/project/id/845060). By clicking [here](https://github.com/SINGROUP/KPFM_sim/wiki/QMKPFM) or at the flag you will be redirected to a page describing the _QMKPFM_ project.
 
 [![](Img/flag_yellow_.png)](https://github.com/SINGROUP/KPFM_sim/wiki/QMKPFM)
 
