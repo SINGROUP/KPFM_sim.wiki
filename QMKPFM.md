@@ -58,9 +58,26 @@ The main outcome of this project is the [**KPFM_sim**](https://github.com/SINGRO
 
 ## Publications in peer-reviewed journals:
 
+K. Nakamura, Q. Q. Li, **O. Krejčí**, A. S. Foster, K. Sun, S. Kawai, and S. Ito, _On-Surface Synthesis of a π-Extended Diaza[8]circulene_, **J. Am. Chem. Soc. 142**, p. 11363–11369 (2020)
+DOI: [https://doi.org/10.1021/jacs.0c02534](https://doi.org/10.1021/jacs.0c02534); or
+[green open ccess version.](https://acris.aalto.fi/ws/portalfiles/portal/43925467/SCI_Nakamura_On_surface_synthesis_JACA.pdf)
+
+L. Yan, O. J. Silveira, B. Alldritt, **O. Krejčí**, A. S. Foster and P. Liljeroth, _Synthesis and Local Probe Gating of a Monolayer Metal‐Organic Framework_, **Adv. Funct. Mater. 2021**, 2100519 (2021)
+DOI: [https://doi.org/10.1002/adfm.202100519](https://doi.org/10.1002/adfm.202100519) (Open Access)
+
+J. Järvi, B. Alldritt, **O. Krejčí**, M. Todorovic, P. Liljeroth and P. Rinke, _Integrating Bayesian Inference with Scanning Probe Experiments for Robust Identification of Surface Adsorbate Configurations_, **Adv. Funct. Mater. 2021**, 2010853 (2021)
+DOI: [https://doi.org/10.1002/adfm.202010853](https://doi.org/10.1002/adfm.202010853) (Open Access)
+
+Q. Fan, L. Yan, M.W. Tripp, **O. Krejci**, S. Dimosthenous, S. R. Kachel, M. Chen, A. S. Foster, U. Koert, P. Liljeroth, Peter; M. J. Gottfried, _Biphenylene network: A nonbenzenoid carbon allotrope_, Science 372, 852-856 (2021)
+DOI: [https://doi.org/10.1126/science.abg4509](https://doi.org/10.1126/science.abg4509); or
+[green open-access version.](https://acris.aalto.fi/ws/portalfiles/portal/63251807/Fan_Biphenylene_Network.abg4509_for_acris.pdf)
+
+N. Oinonen, C. Xu, B. Alldritt, F. F. Canova, F. Urtev, S. Cai, **O. Krejčí**, J. Kannala, P. Liljeroth, A. S. Foster, _Electrostatic discovery atomic force microscopy_, **ACS Nano 16**, 89–97 (2022)
+DOI: [https://doi.org/10.1021/acsnano.1c06840](https://doi.org/10.1021/acsnano.1c06840) (Open Access)
+
 # Computational Acknowledgements:
 
-The project (funded by EU) would not be possible without possibility to access to High Performance Computing facilities through:
+The project (funded by EU) would not be possible without access to High Performance Computing facilities through:
 
 **Triton Aalto Cluster:**
 
