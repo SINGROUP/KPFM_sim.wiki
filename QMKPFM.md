@@ -56,6 +56,8 @@ The results of this project were disseminated and communicated on these conferen
 
 The main outcome of this project is the [**KPFM_sim**](https://github.com/SINGROUP/KPFM_sim/wiki) software, that allows to connect the atomic and electronic structure computing DFT code [CP2K](https://www.cp2k.org) with a database with planing tasks and stored results. The calculations are mainly focusing on computations of geometries and total energies once a model of tip is approaching (_z_) a model of sample above different _x_ and _y_ points of the sample. Later it can approximate the electronic field around the tip and sample, once the voltage are applied between those and then it can calculate the total energy of the _x_,_y_,_z_ point depending on the applied voltage _V_.
 
+In addition to this, we came up with simple mechanical models, that can explain or approximate the source of KPFM signal, when the tip-apex is relaxing. These models are part of the [Probe Particle (AFM) Model](https://github.com/ProkopHapala/ProbeParticleModel) and they are openly available under the MIT License. These models and how to run them is explained in the [Probe Particle (AFM) Model wiki](https://github.com/ProkopHapala/ProbeParticleModel/wiki/KPFM-approximations).
+
 ## Publications in peer-reviewed journals:
 
 K. Nakamura, Q. Q. Li, **O. Krejčí**, A. S. Foster, K. Sun, S. Kawai, and S. Ito, _On-Surface Synthesis of a π-Extended Diaza[8]circulene_, **J. Am. Chem. Soc. 142**, p. 11363–11369 (2020)
@@ -89,4 +91,4 @@ The project (funded by EU) would not be possible without access to High Performa
 
 # Contact:
 
-ondrej(dot)krejci(at)aalto(dot)fi -- Ondrej Krejci, Aalto University; Last updates 3/2022
+ondrej(dot)krejci(at)aalto(dot)fi -- Ondrej Krejci, Aalto University; Last updates 4/2022
