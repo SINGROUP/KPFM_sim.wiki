@@ -5,7 +5,7 @@
 This project has received funding from the European Union’s Horizon 2020 research
 and innovation programme under the Marie Skłodowska-Curie grant agreement No. 85060. One of the main output of the project is this [**KPFM_sim**](https://github.com/SINGROUP/KPFM_sim/wiki) code, that allows for (automated) calculation of the [non-contact Atomic Force Microscopy (nc-AFM)](https://en.wikipedia.org/wiki/Non-contact_atomic_force_microscopy) and (still non-contact) [Kelvin Probe Force Microcopy (KPFM)](https://en.wikipedia.org/wiki/Kelvin_probe_force_microscope) on a [Density Functional Theory (DFT)](https://en.wikipedia.org/wiki/Density_functional_theory) level.
 
-![](Img/EU_funded.png)
+![](Img/EU_funded.jpg)
 
 The project was (most) active in between _1/2020_ -- _3/2022_ . 
 
