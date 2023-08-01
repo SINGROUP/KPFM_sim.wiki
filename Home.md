@@ -18,7 +18,7 @@ The DFT part is operated by an open-source [CP2K code](https://www.cp2k.org) whi
 
 The (atomic) geometry is handled by the [Atomic Simulation Environment -- ASE](https://wiki.fysik.dtu.dk/ase/index.html) also together with the previously mentioned suspects -- [pycp2k package](https://github.com/SINGROUP/pycp2k) and [CP2k_mtools](https://github.com/SINGROUP/CP2k_mtools). 
 
-The electric field (TO BE UPDATED !!!) for the KPFM simulations - is handled by [KPFM_FEM](https://github.com/SINGROUP/KPFM_FEM) and [DFT_gridIO](https://github.com/SINGROUP/DFT_gridIO).
+The electric field is calculated through inner C++ procedure calculated in [`E_field folder`](https://github.com/SINGROUP/KPFM_sim/tree/master/E_field) 
 
 Finally, the results (and the planned task) is kept in an *SQL* database file (`xxx.db`), which is handled through an [sqlite3](https://docs.python.org/3/library/sqlite3.html).
 
