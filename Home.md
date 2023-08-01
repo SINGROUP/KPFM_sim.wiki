@@ -152,4 +152,16 @@ python calc_atomic_forces.py (optionally -k or --kpts if k-points are necessary)
 
 While these wavefunction files are important for faster calculations of DFT forces, but from my experience dE/dz works right fine.
 
-## Electrostatics
+# Electrostatics:
+
+The electrostatic force was added to the top through creating an approximate `-V/2` on the sample and `V/2` on the tip. The field would look like this:
+
+![KPFM_sim_field](https://github.com/SINGROUP/KPFM_sim/assets/13340693/1d123463-23da-46f8-969a-79bb52bdfbd1)
+
+The expected strategy for that would be that the field will charge charge the tip with electrons (attracted by the extra positive potential) and positively charge the sample like this:
+
+![KPFM_sim_charge_difference](https://github.com/SINGROUP/KPFM_sim/assets/13340693/ed14a19a-2763-465c-8f22-47b04f79dc2d)
+
+This would end up, so the final voltage was supposed to be **sample**; however the final results do not confirm this, they were rather in the oposite direction, but rather noisy anyway.
+
+**NOTE:**Our later calculations find out, that 2 metal layers were not enought for the calculations. So we added an extra metal layer, just for the calculations of the electric potential
