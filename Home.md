@@ -36,11 +36,15 @@ Finally, the results (and the planned task) is kept in an *SQL* database file (`
 ### Git clone following packages:
 
 - [KPFM_sim](https://github.com/SINGROUP/KPFM_sim) -- __this package__
-- [DFT_gridIO](https://github.com/SINGROUP/DFT_gridIO)
 - [CP2k_mtools](https://github.com/SINGROUP/CP2k_mtools)
+
+These two tools are not necessary anymore, but are probably still part of dependencies, which were not cured:
+
+- [DFT_gridIO](https://github.com/SINGROUP/DFT_gridIO)
 - [KPFM_FEM](https://github.com/SINGROUP/KPFM_FEM)
 
 ## Cythonize following packages:
+(Once more my appologizes as cython packages are not used in the latest version, but still they are part of the dependencies ... )
 
 ### In DFT_gridIO :
 
