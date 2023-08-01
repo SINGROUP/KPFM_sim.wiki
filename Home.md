@@ -170,4 +170,12 @@ This would end up, so the final voltage was supposed to be **sample**; however t
 
 **NOTE:** Our later calculations find out, that 2 metal layers were not enought for the calculations. So we added an extra metal layer, just for the calculations of the electric potential.
 
+## Description of the Electric Field:
+
+The field is calculated to be static and the same, for all the atoms of the sample and all the atoms of the tip, while the potential drop would happen just in the vacuum in between them. The charge is fixed on the shere of 1.0 Angstrom on every atom. The field is then calculated as a solution of the Laplace equation on a final grid for points out of
+
+**NOTE:** we did not find a big differences of changing the size of atoms which could be done in [`bias_to_cube_c.py` file](https://github.com/SINGROUP/KPFM_sim/blob/master/E_field/bias_to_cube_c.py) we generally suggest to read this file, for providing more parameters, that are necessary!
+
 ## Calculating the electric field:
+
+Calculation of the electric field is done through solving the 
