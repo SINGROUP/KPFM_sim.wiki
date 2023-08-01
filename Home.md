@@ -62,7 +62,7 @@ python3 setup_grid_extparam_interpolation.py build_ext ——inplace 
 
 ```
 
-# How to run it and how it goes?
+# How to run AFM?
 
 ## Full AFM run examples:
 
@@ -126,7 +126,12 @@ Beware, if the run was interrupted in between storing the wave-function file in 
 
 ## Planning multiple calculations at the same time
 
-To be updated
+After trying the first descend and tune the very moody _CP2K_ to run, you can plan the whole 2D scanning matrix, with _z_ scan in each _xy_ point through creating the whole thing, via [`create_xy_scan.sh`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/create_xy_scan.sh).
+This will take a [`pdtt.template` file](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/pdtt.template)  (pdtt stands for `plan_descent_tip_task`) and [`pdtt_run.template`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/pdtt_run.template) (this file should be adjust according to your _slurm_ on your supercomputer) create a whole set of `pdtt.x.y.py` and `rw_x.y.slrm` files, each of them can start or restart the whole tip descent for a given _xy_ point.
+Each of the `rw_x.y.slrm` files has to be submitted separately (shell script ...), some more better workflow manager would be much better in the future.
+
+These calculations will create each its own `worker` folder in the directory, where the calculations are taking space. You can delete those workers after all the _z_ descent is done in each worker.
+Also very important - do not forget to merge all the `afm_res_X_Y.db` files into the main `db` files, through `combine_results.sh`  
 
 ## K-points:
 
@@ -143,5 +148,8 @@ python copy_scan_points_and_wfn_files.py (optionally -k or --kpts if k-points ar
 python calc_atomic_forces.py (optionally -k or --kpts if k-points are necessary) <project_path> <result_db_file> <global_res_db_file>
 ```
 
-Under development!!!
+### Note on storing `wfn` and `kp` wavefunctions
 
+While these wavefunction files are important for faster calculations of DFT forces, but from my experience dE/dz works right fine.
+
+## Electrostatics
