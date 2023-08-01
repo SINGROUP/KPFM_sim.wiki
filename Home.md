@@ -38,6 +38,11 @@ Finally, the results (and the planned task) is kept in an *SQL* database file (`
 - [KPFM_sim](https://github.com/SINGROUP/KPFM_sim) -- __this package__
 - [CP2k_mtools](https://github.com/SINGROUP/CP2k_mtools)
 
+In the git-cloned `KPFM_sim` folder navigate to [`/E_field` folder](https://github.com/SINGROUP/KPFM_sim/tree/master/E_field) and compile the C++ part through:
+```
+make
+```
+
 These two tools are not necessary anymore, but are probably still part of dependencies, which were not cured:
 
 - [DFT_gridIO](https://github.com/SINGROUP/DFT_gridIO)
@@ -81,7 +86,6 @@ combine_results.sh # get the results from 3 directories and 3 db files into the 
 sbatch run_afm_forces.slrm # will rerun CP2K once more, and get the atomic forces from this run. Necessary if you want really high precise atomic forces -- otherwise forces are calculated only on not-fixed atoms (dE forces are normally fine, if the grid is fine enough !! )#
 
 get_results.sh # will create Energy and Force (dE/ds and atomic forces) vs. distance data and plots.
-
 ```
 
 ## System preparation:
@@ -164,4 +168,6 @@ The expected strategy for that would be that the field will charge charge the ti
 
 This would end up, so the final voltage was supposed to be **sample**; however the final results do not confirm this, they were rather in the oposite direction, but rather noisy anyway.
 
-**NOTE:**Our later calculations find out, that 2 metal layers were not enought for the calculations. So we added an extra metal layer, just for the calculations of the electric potential
+**NOTE:** Our later calculations find out, that 2 metal layers were not enought for the calculations. So we added an extra metal layer, just for the calculations of the electric potential.
+
+## Calculating the electric field:
