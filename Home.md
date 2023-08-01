@@ -180,4 +180,18 @@ The field is then calculated as a solution of the Laplace equation on a final gr
 
 ## Calculating the electric field:
 
-Calculation of the electric field can be done on multiple cores for different geometry on each core (no easy way, how to _MPI_ calculation of a single geometry). This could by running [`create_V_field.sh`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/create_V_fields.sh) from [`slurm_script_templates`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates) in the computation directory which is using [`mpicE.template`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/mpicE.template) and [`mpicE_run.template`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/mpicE_run.template). 
+Calculation of the electric field can be done on multiple cores for different geometry on each core (no easy way, how to _MPI_ calculation of a single geometry).
+This could by running [`create_V_field.sh`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/create_V_fields.sh) from [`slurm_script_templates`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates) in the computation directory which is using [`mpicE.template`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/mpicE.template) and [`mpicE_run.template`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/mpicE_run.template), which should be copied to the same directory.
+
+The calculations of the electric field could be now started through submitting created mpicE_XX.sh scripts.
+The calculated field will be store in _*.cube_ files in a separate folder of `E_field` in your directory.
+
+## Running the KPFM calculations:
+
+At the latest version the calculation of the KPFM calculations are done with fixed geometry, and pre-calculated electry field for the initial charge transfer.
+Once the electric field is calculated you can create the files for the DFT calculations for different voltages (normally 0.1 V step between -2.0 and +2.0 V) through running [`create_V_scan.sh` script](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/create_V_scan.sh) in your calculations directory, which is using [`pdtt_V_run.template`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/pdtt_V_run.template) and [`pdtt_V.template`](https://github.com/SINGROUP/KPFM_sim/blob/master/slurm_script_templates/pdtt_V.template) for creating the python and slrm script that creates `pdtt_x_y_V.py` and `rw_x_y_V.slrm` files, where the second one can be submitted.
+This will run the first calculation which provided electric field, saves the wavefunction and after that calculated 1scf step from the wavefunction, without the extra electric field, thus using the opposite field.
+
+After combining the data into the main database file, you can get the force(x,y,V) infromation through [`extract_descend_tip_data.py` python script](https://github.com/SINGROUP/KPFM_sim/blob/master/scripts/extract_descend_tip_data.py). The extracted data were then fitted to parabolas in Wolfram Mathematica, but the data were pretty noisy.
+
+## 
